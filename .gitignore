@@ -1,0 +1,33 @@
+# Environment variables & secrets (NEVER commit .env)
+.env
+.env.local
+.env.*.local
+
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Python byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Pytest & Coverage cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

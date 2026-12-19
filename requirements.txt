@@ -1,0 +1,12 @@
+# Core Web Framework
+Flask>=3.0.0,<4.0.0
+Werkzeug>=3.0.0,<4.0.0
+
+# Official Google GenAI SDK
+google-genai>=1.7.0
+
+# Environment Variable Management
+python-dotenv>=1.0.1
+
+# Testing Utilities
+pytest>=8.0.0

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}AI Chat Assistant | AI Code Debugging Agent{% endblock %}
+{% block page_heading %}Contextual AI Debugging Chat Assistant{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="row g-4">
+        <!-- Left Panel: Active Debugging Code Context -->
+        <div class="col-12 col-lg-5">
+            <div class="card shadow-sm border h-100 d-flex flex-column">
+                <div class="card-header py-2 d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold small">
+                        <i class="bi bi-file-earmark-code text-primary me-1"></i>Active Code Context
+                    </span>
+                    <select id="chatLanguageSelect" class="form-select form-select-sm w-auto py-0">
+                        <option value="Python" selected>Python</option>
+                        <option value="Java">Java</option>
+                        <option value="C">C</option>
+                        <option value="C++">C++</option>
+                    </select>
+                </div>
+                <div class="card-body d-flex flex-column gap-2">
+                    <label for="chatCodeContext" class="form-label small text-secondary mb-0">
+                        Source code the AI assistant should reference during chat:
+                    </label>
+                    <textarea id="chatCodeContext" class="form-control font-monospace small flex-grow-1" rows="12" placeholder="Paste the source code you want to discuss here (automatically synced from the Debugging Workspace)..."></textarea>
+
+                    <label for="chatErrorContext" class="form-label small text-secondary mb-0 mt-1">
+                        Error / Compiler Message (optional):
+                    </label>
+                    <input type="text" id="chatErrorContext" class="form-control form-control-sm font-monospace" placeholder="Optional error message or traceback...">
+                </div>
+                <div class="card-footer bg-body-tertiary small text-secondary">
+                    <i class="bi bi-info-circle me-1"></i>The assistant remembers your conversation history and active code context.
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Interactive Chat Interface -->
+        <div class="col-12 col-lg-7">
+            <div class="card shadow-sm border h-100 d-flex flex-column" style="min-height: 540px;">
+                <div class="card-header py-2 d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold small">
+                        <i class="bi bi-robot text-primary me-1"></i>Gemini Debugging Assistant
+                    </span>
+                    <button type="button" id="clearChatBtn" class="btn btn-xs btn-outline-secondary py-0 px-2 small">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Conversation
+                    </button>
+                </div>
+
+                <!-- Quick Prompt Suggestions -->
+                <div class="px-3 py-2 border-bottom bg-body-tertiary d-flex flex-wrap gap-1 align-items-center">
+                    <span class="small text-secondary me-1">Quick questions:</span>
+                    <button type="button" class="btn btn-xs btn-outline-primary small py-0 px-2 quick-chat-prompt" data-prompt="Why did this error occur?">
+                        Why did this error occur?
+                    </button>
+                    <button type="button" class="btn btn-xs btn-outline-primary small py-0 px-2 quick-chat-prompt" data-prompt="Explain this code in simple language.">
+                        Explain this code in simple language
+                    </button>
+                    <button type="button" class="btn btn-xs btn-outline-primary small py-0 px-2 quick-chat-prompt" data-prompt="Can you optimize this code?">
+                        Can you optimize this code?
+                    </button>
+                    <button type="button" class="btn btn-xs btn-outline-primary small py-0 px-2 quick-chat-prompt" data-prompt="Explain the corrected code line by line.">
+                        Explain line by line
+                    </button>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div class="card-body chat-messages-container p-3 flex-grow-1 overflow-auto" id="chatMessagesBox">
+                    <div class="chat-bubble assistant-bubble mb-3 p-3 rounded-3">
+                        <div class="fw-bold small text-primary mb-1">
+                            <i class="bi bi-robot me-1"></i>AI Code Debugging Agent
+                        </div>
+                        <div class="small">
+                            Hello! Paste your Python, Java, C, or C++ code on the left (or bring it over from the Debugging Workspace) and ask me anything—such as why an error happened, how a function works line-by-line, or how to optimize time and space complexity.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Form -->
+                <div class="card-footer bg-body-tertiary">
+                    <form id="chatForm" class="d-flex gap-2">
+                        <input type="text" id="chatUserInput" class="form-control" placeholder="Ask a follow-up question about your code or error..." autocomplete="off" required>
+                        <button type="submit" id="chatSendBtn" class="btn btn-primary d-flex align-items-center gap-1 px-3">
+                            <i class="bi bi-send-fill"></i>
+                            <span>Send</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

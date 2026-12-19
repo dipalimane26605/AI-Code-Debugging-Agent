@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Debugging History | AI Code Debugging Agent{% endblock %}
+{% block page_heading %}Persistent SQLite Debugging History{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <p class="mb-0 small text-secondary">
+                View, inspect, reload, or delete your previous code debugging, explanation, and optimization sessions stored in SQLite.
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('index') }}" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-lg me-1"></i>New Debugging Session
+            </a>
+            {% if history_records %}
+            <button type="button" id="clearAllHistoryBtn" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash3-fill me-1"></i>Clear All History
+            </button>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if history_records %}
+    <div class="card shadow-sm border">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="historyTable">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col" class="ps-3">#ID</th>
+                        <th scope="col">Language</th>
+                        <th scope="col">Action</th>
+                        <th scope="col">Summary</th>
+                        <th scope="col">Issues</th>
+                        <th scope="col">Timestamp</th>
+                        <th scope="col" class="text-end pe-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history_records %}
+                    <tr id="history-row-{{ item.id }}">
+                        <td class="ps-3 fw-semibold text-secondary">#{{ item.id }}</td>
+                        <td>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">
+                                {{ item.language }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge text-bg-secondary text-uppercase" style="font-size: 0.7rem;">
+                                {{ item.action_type }}
+                            </span>
+                        </td>
+                        <td class="small text-truncate" style="max-width: 360px;" title="{{ item.summary }}">
+                            {{ item.summary }}
+                        </td>
+                        <td>
+                            {% if item.error_count > 0 %}
+                            <span class="badge bg-danger-subtle text-danger-emphasis">{{ item.error_count }} error(s)</span>
+                            {% else %}
+                            <span class="badge bg-success-subtle text-success-emphasis">0 errors</span>
+                            {% endif %}
+                        </td>
+                        <td class="small text-secondary">{{ item.created_at }}</td>
+                        <td class="text-end pe-3">
+                            <div class="btn-group btn-group-sm">
+                                <button type="button" class="btn btn-outline-primary view-history-btn" data-id="{{ item.id }}">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                                <button type="button" class="btn btn-outline-danger delete-history-btn" data-id="{{ item.id }}">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="card shadow-sm border text-center py-5">
+        <div class="card-body">
+            <i class="bi bi-clock-history display-5 text-secondary mb-3 d-block"></i>
+            <h2 class="h5 fw-semibold">No Debugging History Yet</h2>
+            <p class="small text-secondary mb-3">
+                Analyze, explain, or optimize any Python, Java, C, or C++ program in the Debugging Workspace to automatically record your history.
+            </p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-bug-fill me-1"></i>Go to Debugging Workspace
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Modal for Viewing Full History Item Details -->
+<div class="modal fade" id="historyDetailModal" tabindex="-1" aria-labelledby="historyDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h6 fw-bold" id="historyDetailModalLabel">
+                    Debugging Session Details
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <span class="badge bg-primary me-2" id="modalLangBadge">Python</span>
+                    <span class="small text-secondary" id="modalTimestamp"></span>
+                    <p class="mt-2 mb-0 fw-medium" id="modalSummary"></p>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small fw-bold text-secondary">Submitted Source Code</label>
+                        <pre class="p-3 rounded border bg-body-tertiary font-monospace small mb-0" style="max-height: 280px; overflow: auto;" id="modalSourceCode"></pre>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small fw-bold text-success">Corrected / Optimized Code</label>
+                        <pre class="p-3 rounded border bg-body-tertiary font-monospace small mb-0" style="max-height: 280px; overflow: auto;" id="modalCorrectedCode"></pre>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="h6 fw-bold small text-uppercase text-secondary">Detected Errors &amp; Solutions</h3>
+                    <div id="modalErrorsList" class="small"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="loadIntoWorkspaceBtn">
+                    <i class="bi bi-box-arrow-in-up-left me-1"></i>Load into Workspace
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

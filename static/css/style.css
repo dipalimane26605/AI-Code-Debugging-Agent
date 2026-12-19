@@ -1,0 +1,142 @@
+/* ============================================================================
+   AI Code Debugging Agent - Custom Stylesheet (static/css/style.css)
+   Clean, responsive developer dashboard supporting Dark & Light themes.
+   ============================================================================ */
+
+:root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-width: 260px;
+}
+
+body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+code, pre, .font-monospace, .CodeMirror {
+    font-family: var(--font-mono) !important;
+}
+
+/* Sidebar Navigation */
+.app-sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background-color: var(--bs-tertiary-bg);
+    transition: transform 0.25s ease-in-out;
+}
+
+.app-sidebar .nav-link {
+    color: var(--bs-body-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-sidebar .nav-link:hover {
+    background-color: var(--bs-secondary-bg);
+}
+
+.app-sidebar .nav-link.active {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.sidebar-card {
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+}
+
+/* Top Navbar */
+.app-topbar {
+    background-color: var(--bs-body-bg);
+    min-height: 56px;
+}
+
+/* CodeMirror Editor Styling */
+.editor-wrapper {
+    min-height: 340px;
+    position: relative;
+}
+
+.CodeMirror {
+    height: 350px !important;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* Loading Overlay over Corrected Editor */
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    background-color: rgba(15, 23, 42, 0.78);
+    color: #f8fafc;
+    backdrop-filter: blur(2px);
+}
+
+/* Error Cards */
+.error-card {
+    border-left: 4px solid #dc3545;
+    background-color: var(--bs-tertiary-bg);
+    border-radius: 0.5rem;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.error-card:last-child {
+    margin-bottom: 0;
+}
+
+/* Chat Interface */
+.chat-messages-container {
+    max-height: 460px;
+    background-color: var(--bs-body-bg);
+}
+
+.chat-bubble {
+    max-width: 88%;
+    line-height: 1.5;
+    border: 1px solid var(--bs-border-color);
+}
+
+.assistant-bubble {
+    background-color: var(--bs-tertiary-bg);
+    margin-right: auto;
+}
+
+.user-bubble {
+    background-color: rgba(37, 99, 235, 0.14);
+    border-color: rgba(37, 99, 235, 0.35);
+    margin-left: auto;
+}
+
+.chat-bubble pre {
+    background-color: rgba(0, 0, 0, 0.25);
+    padding: 0.65rem;
+    border-radius: 0.375rem;
+    overflow-x: auto;
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Responsive Sidebar for Mobile / Tablet */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1050;
+        transform: translateX(-100%);
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+    }
+
+    .app-sidebar.show-sidebar {
+        transform: translateX(0);
+    }
+}
